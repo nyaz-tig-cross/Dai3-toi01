@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>情報I 問1・問2 プログラミング演習（修正版）</title>
+    <style>
+        body { font-family: "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; background-color: #f9f9f9; padding: 20px; max-width: 950px; margin: 0 auto; }
+        h1, h2 { color: #2c3e50; border-left: 6px solid #3498db; padding-left: 12px; margin-top: 30px; }
+        
+        /* コード表示エリア */
+        .code-container { background-color: #282c34; color: #abb2bf; padding: 25px; border-radius: 8px; font-family: 'Consolas', 'Monaco', monospace; overflow-x: auto; line-height: 1.8; font-size: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .line-num { color: #5c6370; display: inline-block; width: 35px; user-select: none; border-right: 1px solid #555; margin-right: 12px; text-align: right; padding-right: 5px; }
+        
+        /* プルダウンメニュー */
+        select { background-color: #e5c07b; color: #000; font-weight: bold; border: 1px solid #fff; padding: 4px; border-radius: 4px; font-family: inherit; font-size: 0.95em; cursor: pointer; max-width: 250px; }
+        select.correct { background-color: #98c379; color: #000; border: 2px solid #fff; }
+        select.incorrect { background-color: #e06c75; color: #fff; }
+        
+        /* 解説エリア（行間を修正） */
+        .annotation { margin-top: 15px; background-color: #e8f4f8; border: 1px solid #bce8f1; padding: 20px; border-radius: 8px; color: #31708f; display: none; line-height: 2.0; /* 行間を拡大 */ font-size: 15px; }
+        .annotation strong { border-bottom: 2px solid #31708f; padding-bottom: 2px; }
+        .annotation ul { margin-top: 10px; padding-left: 20px; }
+        .annotation li { margin-bottom: 8px; }
+
+        /* ボタン */
+        .btn-area { margin: 30px 0; text-align: center; }
+        button { background-color: #3498db; color: white; padding: 15px 30px; font-size: 18px; border: none; border-radius: 6px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 0 #2980b9; }
+        button:hover { background-color: #2980b9; transform: translateY(2px); box-shadow: 0 2px 0 #1c6ea4; }
+        
+        /* 実行結果エリア（高さを修正） */
+        .output-box { 
+            background-color: #1e1e1e; 
+            color: #0f0; 
+            padding: 20px; 
+            margin-top: 20px; 
+            font-family: 'Consolas', monospace; 
+            border-radius: 8px; 
+            display: none; 
+            border: 2px solid #333;
+            min-height: 300px; /* 縦幅を拡張 */
+            font-size: 15px;
+            line-height: 1.5;
+            overflow-y: auto;
+        }
+        .error-msg { color: #ff6b6b; font-weight: bold; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+<h1>問1・問2：ごみ拾い集計プログラム</h1>
+<p>各空欄のプルダウンから、最も適切なコードを選択してください。<br>すべての選択が終わったら、ページ下部の「実行・判定する」ボタンを押してください。</p>
+
+<h2>図2：データ入力処理</h2>
+<div class="code-container">
+    <div><span class="line-num">(01)</span>表示する("生徒の出席番号は？")</div>
+    <div><span class="line-num">(02)</span>n = 【整数を入力】</div>
+    <div><span class="line-num">(03)</span>表示する("ごみの入れ物は？　バケツ:1 ゴミ袋:2")</div>
+    <div><span class="line-num">(04)</span>Iremono[n] = 【整数を入力】</div>
+    <div><span class="line-num">(05)</span>表示する("ごみの種類は？　可燃ごみ:1 不燃ごみ:2")</div>
+    <div><span class="line-num">(06)</span>
+        <select id="ans_a">
+            <option value="">アを選択</option>
+            <option value="0">0: Iremono[1]</option>
+            <option value="1">1: Iremono[2]</option>
+            <option value="2">2: Iremono[n]</option>
+            <option value="3">3: Shurui[1]</option>
+            <option value="4">4: Shurui[2]</option>
+            <option value="5">5: Shurui[n]</option>
+            <option value="6">6: Keiryou[1]</option>
+            <option value="7">7: Keiryou[2]</option>
+            <option value="8">8: Keiryou[n]</option>
+        </select> = 【整数を入力】
+    </div>
+    <div><span class="line-num">(07)</span>表示する("計量結果は？")</div>
+    <div><span class="line-num">(08)</span>
+        <select id="ans_i">
+            <option value="">イを選択</option>
+            <option value="0">0: Iremono[1]</option>
+            <option value="1">1: Iremono[2]</option>
+            <option value="2">2: Iremono[n]</option>
+            <option value="3">3: Shurui[1]</option>
+            <option value="4">4: Shurui[2]</option>
+            <option value="5">5: Shurui[n]</option>
+            <option value="6">6: Keiryou[1]</option>
+            <option value="7">7: Keiryou[2]</option>
+            <option value="8">8: Keiryou[n]</option>
+        </select> = 【整数を入力】
+    </div>
+</div>
+
+<div id="hint_q1" class="annotation">
+    <strong>問1 解説ポイント:</strong><br>
+    <ul>
+        <li><strong>アについて:</strong> (05)行目で「ごみの種類」を聞いています。そのため、値を格納する配列は「Shurui」である必要があります。また、出席番号 <code>n</code> の生徒のデータなので、添え字は <code>n</code> を使います。</li>
+        <li><strong>イについて:</strong> (07)行目で「計量結果」を聞いています。値を格納する配列は「Keiryou」です。同様に、出席番号 <code>n</code> の場所へ保存します。</li>
+    </ul>
+</div>
+
+<h2>図4：集計処理</h2>
+<div class="code-container">
+    <div><span class="line-num">(01)</span>ninzu = 40</div>
+    <div><span class="line-num">(02)</span>kanen = 0 , funen = 0</div>
+    <div><span class="line-num">(03)</span>iを1から
+        <select id="ans_u">
+            <option value="">ウを選択</option>
+            <option value="0">0: 0</option>
+            <option value="1">1: 1</option>
+            <option value="2">2: 2</option>
+            <option value="3">3: gomi</option>
+            <option value="4">4: ninzu</option>
+            <option value="5">5: kanen</option>
+            <option value="6">6: funen</option>
+            <option value="7">7: Iremono[i]</option>
+            <option value="8">8: Shurui[i]</option>
+            <option value="9">9: Keiryou[i]</option>
+        </select> まで1ずつ増やしながら繰り返す:
+    </div>
+    <div><span class="line-num">(04)</span>&nbsp;&nbsp;&nbsp;&nbsp;もし
+        <select id="ans_e">
+            <option value="">エを選択</option>
+            <option value="0">0: Iremono[i] == 1</option>
+            <option value="1">1: Iremono[i] == 2</option>
+            <option value="2">2: Iremono[i] == gomi</option>
+            <option value="3">3: Shurui[i] == 1</option>
+            <option value="4">4: Shurui[i] == 2</option>
+            <option value="5">5: Shurui[i] == kanen</option>
+        </select> ならば:
+    </div>
+    <div><span class="line-num">(05)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gomi = Keiryou[i] - 350</div>
+    <div><span class="line-num">(06)</span>&nbsp;&nbsp;&nbsp;&nbsp;そうでなければ:</div>
+    <div><span class="line-num">(07)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gomi = Keiryou[i]</div>
+    <div><span class="line-num">(08)</span>&nbsp;&nbsp;&nbsp;&nbsp;もし
+        <select id="ans_o">
+            <option value="">オを選択</option>
+            <option value="0">0: Iremono[i] == 1</option>
+            <option value="1">1: Iremono[i] == 2</option>
+            <option value="2">2: Iremono[i] == gomi</option>
+            <option value="3">3: Shurui[i] == 1</option>
+            <option value="4">4: Shurui[i] == 2</option>
+            <option value="5">5: Shurui[i] == kanen</option>
+        </select> ならば:
+    </div>
+    <div><span class="line-num">(09)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;kanen = 
+        <select id="ans_ka">
+            <option value="">カを選択</option>
+            <option value="0">0: 0</option>
+            <option value="1">1: 1</option>
+            <option value="2">2: 2</option>
+            <option value="3">3: gomi</option>
+            <option value="4">4: ninzu</option>
+            <option value="5">5: kanen</option>
+            <option value="6">6: funen</option>
+            <option value="7">7: Iremono[i]</option>
+            <option value="8">8: Shurui[i]</option>
+            <option value="9">9: Keiryou[i]</option>
+        </select> + gomi
+    </div>
+    <div><span class="line-num">(10)</span>&nbsp;&nbsp;&nbsp;&nbsp;そうでなければ:</div>
+    <div><span class="line-num">(11)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;funen = 
+        <select id="ans_ki">
+            <option value="">キを選択</option>
+            <option value="0">0: 0</option>
+            <option value="1">1: 1</option>
+            <option value="2">2: 2</option>
+            <option value="3">3: gomi</option>
+            <option value="4">4: ninzu</option>
+            <option value="5">5: kanen</option>
+            <option value="6">6: funen</option>
+            <option value="7">7: Iremono[i]</option>
+            <option value="8">8: Shurui[i]</option>
+            <option value="9">9: Keiryou[i]</option>
+        </select> + gomi
+    </div>
+    <div><span class="line-num">(12)</span>表示する("可燃ごみの総重量は", kanen, "g")</div>
+    <div><span class="line-num">(13)</span>表示する("不燃ごみの総重量は", funen, "g")</div>
+</div>
+
+<div id="hint_q2" class="annotation">
+    <strong>問2 解説ポイント:</strong><br>
+    <ul>
+        <li><strong>ウについて:</strong> このループはクラスの生徒全員分のデータを処理するためのものです。<br>
+        (01)行目で生徒数として定義された変数 <code>ninzu</code> (40) まで繰り返す必要があります。</li>
+        
+        <li><strong>エについて:</strong> (05)行目で「350を引く」処理をしています。これは「バケツ」を使った場合の処理です。<br>
+        問題文よりバケツは「1」なので、入れ物が1と等しいか判定する <code>Iremono[i] == 1</code> が条件になります。</li>
+        
+        <li><strong>オについて:</strong> (09)行目で変数 <code>kanen</code> に加算しているため、ここは「可燃ごみ」であるかどうかの判定です。<br>
+        問題文より可燃ごみは「1」なので、種類が1と等しいか判定する <code>Shurui[i] == 1</code> を選びます。</li>
+        
+        <li><strong>カ・キについて:</strong> 合計を求める処理（累積和）です。<br>
+        「現在の合計値 ＋ 今回の重量」を計算して元の変数に戻します。<br>
+        可燃ごみの場合は <code>kanen</code> に、不燃ごみの場合は <code>funen</code> に <code>gomi</code> を足します。</li>
+    </ul>
+</div>
+
+<div class="btn-area">
+    <button onclick="checkAnswers()">実行・判定する</button>
+</div>
+
+<div id="output" class="output-box">
+    <strong>【実行結果コンソール】</strong><br>
+    <div id="console-log"></div>
+</div>
+
+<script>
+    // 正解データの定義
+    const correctAnswers = {
+        'ans_a': '5', // Shurui[n]
+        'ans_i': '8', // Keiryou[n]
+        'ans_u': '4', // ninzu
+        'ans_e': '0', // Iremono[i] == 1
+        'ans_o': '3', // Shurui[i] == 1
+        'ans_ka': '5', // kanen
+        'ans_ki': '6'  // funen
+    };
+
+    function checkAnswers() {
+        let allCorrect = true;
+        let logHtml = "";
+        
+        // 判定ロジック
+        for (let key in correctAnswers) {
+            const element = document.getElementById(key);
+            const userVal = element.value;
+            
+            if (userVal === correctAnswers[key]) {
+                element.className = "correct";
+            } else {
+                element.className = "incorrect";
+                allCorrect = false;
+            }
+        }
+
+        // 解説の表示
+        document.getElementById('hint_q1').style.display = "block";
+        document.getElementById('hint_q2').style.display = "block";
+
+        const outputBox = document.getElementById('output');
+        const consoleLog = document.getElementById('console-log');
+
+        if (allCorrect) {
+            outputBox.style.display = "block";
+            outputBox.style.borderColor = "#0f0";
+            
+            // シミュレーション実行
+            logHtml += "<br>プログラムが正常に動作しました。<br>";
+            logHtml += "--------------------------------------------------<br>";
+            logHtml += "[システム]: 生徒40人のデータを読み込みました。<br>";
+            logHtml += "[システム]: 集計処理を開始します...<br><br>";
+            
+            // 簡易計算シミュレーション
+            let totalKanen = 0;
+            let totalFunen = 0;
+            let kanenCount = 0;
+            let funenCount = 0;
+
+            for(let i=1; i<=40; i++){
+                // ランダムデータ生成
+                let isBucket = Math.random() < 0.5;
+                let isKanen = Math.random() < 0.5;
+                let rawWeight = Math.floor(Math.random()*1000) + 500; // 500g~1500g
+                
+                // バケツ引き算ロジック
+                let actualWeight = 0;
+                let containerName = "";
+                if(isBucket) {
+                    actualWeight = rawWeight - 350;
+                    containerName = "バケツ(1)";
+                } else {
+                    actualWeight = rawWeight;
+                    containerName = "ゴミ袋(2)";
+                }
+                
+                // 集計ロジック
+                if(isKanen) {
+                    totalKanen += actualWeight;
+                    kanenCount++;
+                    if(i <= 5) logHtml += `出席番号${i}: ${containerName}, 可燃(1) -> ${rawWeight}g (正味${actualWeight}g) を加算<br>`;
+                } else {
+                    totalFunen += actualWeight;
+                    funenCount++;
+                    if(i <= 5) logHtml += `出席番号${i}: ${containerName}, 不燃(2) -> ${rawWeight}g (正味${actualWeight}g) を加算<br>`;
+                }
+            }
+            
+            logHtml += "<br>... (中略) ...<br><br>";
+            logHtml += "--------------------------------------------------<br>";
+            logHtml += `[最終結果]: 可燃ごみの総重量は ${totalKanen} g (${kanenCount}人分)<br>`;
+            logHtml += `[最終結果]: 不燃ごみの総重量は ${totalFunen} g (${funenCount}人分)<br>`;
+            
+            consoleLog.innerHTML = logHtml;
+        } else {
+            outputBox.style.display = "block";
+            outputBox.style.borderColor = "#e74c3c";
+            consoleLog.innerHTML = "<br><span class='error-msg'>エラー: 正しくないコードが含まれています。<br>赤く表示された箇所を見直し、再度実行してください。</span>";
+        }
+    }
+</script>
+
+</body>
+</html>
